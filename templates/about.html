@@ -1,0 +1,323 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+:root {
+    --bg-dark: #0b0f1a;
+    --card-bg: #111827;
+    --accent: #ff7a18;
+    --accent-soft: rgba(255,122,24,0.15);
+    --text-light: #e5e7eb;
+    --text-muted: #9ca3af;
+}
+
+body {
+    background: radial-gradient(circle at top, #0f172a, #020617);
+}
+
+/* ================= PAGE HEADER ================= */
+.about-hero {
+    text-align: center;
+    padding: 90px 20px 60px;
+}
+
+.about-hero h1 {
+    font-size: 44px;
+    font-weight: 800;
+    color: white;
+    animation: fadeUp 1s ease;
+}
+
+.about-hero p {
+    max-width: 750px;
+    margin: 20px auto 0;
+    color: var(--text-muted);
+    font-size: 18px;
+    animation: fadeUp 1.2s ease;
+}
+
+/* ================= SECTIONS ================= */
+.section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 70px 20px;
+}
+
+.section h2 {
+    text-align: center;
+    color: white;
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.section .subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    max-width: 700px;
+    margin: 0 auto 50px;
+}
+
+/* ================= CARDS ================= */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: linear-gradient(180deg, #0f172a, #020617);
+    border-radius: 20px;
+    padding: 30px;
+    border: 1px solid #1f2937;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent, var(--accent-soft), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 50px rgba(255,122,24,0.15);
+}
+
+.card h3 {
+    color: white;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+/* ================= STATS ================= */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    text-align: center;
+}
+
+.stat {
+    background: #020617;
+    border-radius: 18px;
+    padding: 35px 20px;
+    border: 1px solid #1f2937;
+}
+
+.stat h3 {
+    font-size: 42px;
+    color: var(--accent);
+}
+
+.stat p {
+    color: var(--text-muted);
+}
+
+/* ================= TEAM ================= */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 30px;
+}
+
+.member {
+    background: linear-gradient(180deg, #0f172a, #020617);
+    border-radius: 22px;
+    padding: 30px;
+    text-align: center;
+    border: 1px solid #1f2937;
+    transition: transform 0.4s ease;
+}
+
+.member:hover {
+    transform: scale(1.05);
+}
+
+.member img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    margin-bottom: 15px;
+}
+
+.member h4 {
+    color: white;
+}
+
+.member span {
+    color: var(--accent);
+    font-size: 14px;
+}
+
+.member p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<!-- ================= HERO ================= -->
+<div class="about-hero">
+    <h1>🚀 About Our Vision</h1>
+    <p>
+        We build immersive, gesture-driven experiences that redefine how humans
+        interact with technology — blending AI, computer vision, and creativity.
+    </p>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div class="section">
+    <h2>Who We Are 👨‍💻</h2>
+    <p class="subtitle">
+        A passionate team focused on building intuitive AI-powered
+        applications for the future.
+    </p>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>🎮 The Project</h3>
+            <p>
+                This Gesture-Controlled Fruit Ninja game uses MediaPipe hand tracking
+                and OpenCV to replace traditional touch controls with natural hand
+                movements in real time.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>🧠 Our Mission</h3>
+            <p>
+                To create accessible, interactive AI systems that feel intuitive,
+                responsive, and engaging — bridging the gap between humans and machines.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>⚙️ Technology Focus</h3>
+            <p>
+                We specialize in real-time systems, computer vision pipelines,
+                Flask-based backends, and modern UI/UX integrations.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ================= GOALS ================= -->
+<div class="section">
+    <h2>Our Goals 🎯</h2>
+
+    <div class="card-grid">
+        <div class="card">
+            <h3>🌍 Innovation</h3>
+            <p>
+                Push boundaries in gesture-based interaction and real-time AI
+                applications.
+            </p>
+        </div>
+        <div class="card">
+            <h3>📚 Learning</h3>
+            <p>
+                Build projects that serve as educational tools for students
+                and developers worldwide.
+            </p>
+        </div>
+        <div class="card">
+            <h3>💼 Industry Readiness</h3>
+            <p>
+                Design applications using production-grade architecture
+                followed in real-world systems.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- ================= STATS ================= -->
+<div class="section">
+    <h2>Our Impact 📊</h2>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>10K+</h3>
+            <p>Frames Processed</p>
+        </div>
+        <div class="stat">
+            <h3>95%</h3>
+            <p>Gesture Accuracy</p>
+        </div>
+        <div class="stat">
+            <h3>5+</h3>
+            <p>CV Modules Used</p>
+        </div>
+        <div class="stat">
+            <h3>100%</h3>
+            <p>Real-Time Performance</p>
+        </div>
+    </div>
+</div>
+
+<!-- ================= TEAM ================= -->
+<div class="section">
+    <h2>Meet the Team 👥</h2>
+    <p class="subtitle">
+        Driven by curiosity, powered by technology.
+    </p>
+
+    <div class="team-grid">
+        <div class="member">
+            <img src="https://i.pravatar.cc/150?img=12">
+            <h4>Soumik Pan</h4>
+            <span>Founder & Lead Developer</span>
+            <p>
+                Full Stack & Computer Vision Developer with a passion
+                for building immersive AI systems.
+            </p>
+        </div>
+
+        <div class="member">
+            <img src="https://i.pravatar.cc/150?img=32">
+            <h4>Co-Founder</h4>
+            <span>AI Architect</span>
+            <p>
+                Specializes in machine learning pipelines and
+                performance optimization.
+            </p>
+        </div>
+
+        <div class="member">
+            <img src="https://i.pravatar.cc/150?img=45">
+            <h4>UI/UX Lead</h4>
+            <span>Design Engineer</span>
+            <p>
+                Focused on crafting modern, engaging, and intuitive
+                user experiences.
+            </p>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
